@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basis Buddy — Learn SAP Basis the Fun &amp; Easy Way!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Canvas for celebrations -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand" id="go-home" role="button" tabindex="0" title="Go to Home Map">
+      <div class="brand-logo" aria-hidden="true">🤖</div>
+      <div class="brand-text">
+        <span class="brand-name">Basis Buddy</span>
+        <span class="brand-tagline">SAP Basis Playground</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Learning mode">
+        <button type="button" class="mode-pill" id="mode-kid" data-set-mode="kid">🧸 Kid Mode</button>
+        <button type="button" class="mode-pill" id="mode-pro" data-set-mode="pro">💼 Work Mode</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="stat-pill xp-pill" title="Stars earned by completing lessons, quizzes, and labs">
+        <span>⭐</span> <strong id="xp-count">0</strong> <span class="stat-label">Stars</span>
+      </div>
+      <div class="stat-pill streak-pill" title="Chapters completed">
+        <span>🏆</span> <strong id="done-count">0</strong>/<span id="total-count">14</span>
+      </div>
+      <button class="icon-btn" id="theme-toggle" title="Switch Day / Cozy Night theme" aria-label="Toggle theme">🌙</button>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" title="Open chapter menu" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Learning Map -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-progress-card">
+        <div class="progress-top">
+          <span>Your Journey</span>
+          <strong id="progress-percent">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="rank-badge" id="rank-badge">🌱 Curious Explorer</div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main sections">
+        <button class="nav-tab active" data-view="home">🗺️ Map</button>
+        <button class="nav-tab" data-view="sapgui">💻 SAP GUI</button>
+        <button class="nav-tab" data-view="labs">🎮 Labs</button>
+        <button class="nav-tab" data-view="tcodes">🔑 T-Codes</button>
+        <button class="nav-tab" data-view="glossary">📖 Words</button>
+        <button class="nav-tab" data-view="routine">☀️ Day Job</button>
+      </nav>
+
+      <div class="sidebar-search-wrap">
+        <input type="search" id="sidebar-search" placeholder="Search any topic or T-code..." aria-label="Search lessons" />
+      </div>
+
+      <div class="chapter-list" id="chapter-list" aria-label="Lessons"></div>
+
+      <div class="sidebar-footer">
+        <button class="reset-btn" id="reset-progress" title="Start fresh from Chapter 1">↺ Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <!-- Views are rendered dynamically by app.js -->
+    </main>
+  </div>
+
+  <!-- Floating Helper Mascot -->
+  <div class="buddy-widget" id="buddy-widget">
+    <div class="buddy-bubble" id="buddy-bubble" hidden>
+      <div class="buddy-bubble-header">
+        <strong>🤖 Buddy says:</strong>
+        <button class="buddy-close" id="buddy-close" aria-label="Close tip">×</button>
+      </div>
+      <p id="buddy-text">Hi friend! Don't worry about big SAP words. Click any chapter and I'll explain it like a fun story! 🍪</p>
+      <div class="buddy-actions">
+        <button class="mini-btn" id="buddy-next-tip">Another tip ✨</button>
+        <button class="mini-btn" id="buddy-jump-quiz">Take Fun Quiz 🎯</button>
+      </div>
+    </div>
+    <button class="buddy-fab" id="buddy-fab" title="Ask Buddy for a simple tip!" aria-label="Ask Buddy">
+      🤖
+      <span class="buddy-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="curriculum.js"></script>
+  <script src="labs.js"></script>
+  <script src="sapgui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
